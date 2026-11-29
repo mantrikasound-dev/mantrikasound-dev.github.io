@@ -4,6 +4,26 @@ All notable changes to **Mantrika Tools**, newest first.
 
 ---
 
+## 1.37 - Feature release
+
+2026-11-29
+
+- **Monitor Analyzer**: 
+  - Spectrum Analyzer: Retains peak-hold values per audio segment with smoothed curve rendering.
+  - New: Added a Scrolling Meter to track level changes over time.
+  - UI: Added an option to position the vertical axis labels on either the left or right side for better readability when docked.
+- **Sample Broker**: 
+  - Improved waveform rendering to closely match REAPER's native look; added a Monochrome color scheme and adjustable inner shadows.
+  - Fixed a bug where OS drag-and-drop failed to initiate when dragging too quickly.
+- **Action Automation**:  Added an On/Off toggle to the REAPER startup action configuration.
+- **Qi**: 
+  - Improved UI and UX for better usability.
+  - Applied distinct algorithm presets for Segment mode versus global settings.
+- **Pro Scan**: Optimized list rendering performance.
+- **MacOS**: Fixed a bug preventing the mouse cursor from updating properly, and resolved pixel alignment/rendering issues in the UI.
+
+---
+
 ## 1.36 - Feature release
 
 2026-11-23
