@@ -226,6 +226,8 @@ Panel contents:
 
 ### 7.5 Postprocess
 
+These options process the audio during rendering. To run a Python script on the finished files, see §9.6.
+
 Each item is a checkbox + parameters; unchecked means no effect:
 
 | Item | Parameters | Description |
@@ -281,7 +283,7 @@ The large button at the bottom triggers rendering:
 | Situation | Button text | Render scope |
 | --------- | ----------- | ------------ |
 | No entry selected | **`START RENDER`** 🔵 | All **enabled** queues, fully rendered |
-| Entry/entries selected | **`RENDER SELECTED`** / **`RENDER SELECTED (N)`** 🟠 | Only the selected entries |
+| Entry/entries selected | **`RENDER SELECTED`** / **`RENDER SELECTED (N)`** 🟠 | Each enabled queue with a selection renders only its selected entries. Enabled queues with no selection render in full. |
 
 Extra tips:
 
@@ -309,8 +311,83 @@ The small triangle **`▼`** to the right of START RENDER opens global switches:
 | **Auto Close REAPER Render Dialog** | Automatically close REAPER's render dialog when rendering finishes |
 | **Auto Overwrite Existing Files** | If the output file already exists, delete the old file before rendering. ⚠️ Aborting a render after this is enabled will lose the original file. |
 | **Auto Sync Wwise Replace** (Windows only) | After rendering, automatically set the output folder as Wwise Replace's watch folder and refresh (only works when all outputs are in the same folder) |
+| **Run Python After Render** | Run a Python script once with the list of files produced by this render. Off by default. See §9.6. |
 
 > When **Auto Overwrite** is enabled, the tool checks whether the target files can be deleted before rendering; if any file is **locked by another program**, rendering is aborted and you are told which file — close the program that has it open and try again.
+
+### 9.6 Run Python After Render
+
+If your team already has a tool for importing WAVs into Unreal Engine, you can run it automatically after rendering. Render Queue gives a Python script the paths of the files it just rendered. Your script decides which files to import and where they go.
+
+**Set it up**
+
+You need Python 3 on this computer. Render Queue runs the script in a separate Python process.
+
+1. Click **▼** next to **START RENDER**.
+2. Click **Script...** and choose a trusted `.py` file. If your team has already supplied a script for Render Queue, use that file. Otherwise, try the preview below.
+3. Leave **Python...** empty to let Render Queue find Python 3. If your tool needs a specific environment, choose its Python executable or paste the full path, such as `D:\Tools\.venv\Scripts\python.exe` on Windows or `/Users/sam/Tools/.venv/bin/python` on macOS. Clear the field to restore automatic detection.
+4. Check **Run Python After Render** and render as usual.
+
+> **This setting applies to every project on this computer.** The switch and both paths stay on this machine. Uncheck the switch to pause the script without losing either path.
+
+**Try it with one WAV**
+
+Copy the code below into a plain text editor. Save it as `render_preview.py` and select it with **Script...**. This preview lists WAVs in the REAPER console without changing them. It uses only the Python standard library.
+
+```python
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as stream:
+    manifest = json.load(stream)
+
+count = 0
+for batch in manifest["batches"]:
+    wavs = [p for p in batch["files"] if p.lower().endswith(".wav")]
+    for path in wavs:
+        sys.stdout.buffer.write((path + "\n").encode("utf-8"))
+    count += len(wavs)
+
+print("Preview only. {} WAV(s), partial={}".format(count, manifest["partial"]))
+```
+
+Enable just one queue, set its format to **WAV**, and render one region through **Master Mix - Regions**. You should see something like this in the REAPER console.
+
+```text
+[MTK Render Queue / Python] D:\Tools\render_preview.py
+D:\Exports\Forest\Rain_Loop.wav
+Preview only. 1 WAV(s), partial=False
+```
+
+Render Queue adds the first line to identify the script. The script prints the file path and summary. A successful script that prints nothing runs silently.
+
+### 9.7 Connecting your team's import tool
+
+Render Queue starts the script in the background **once per render**, even when several queues or project tabs are involved. The script receives **one argument**. `sys.argv[1]` is the path to a temporary UTF-8 JSON file listing the verified outputs. For the example above, its contents might look like this.
+
+```json
+{
+  "version": 1,
+  "partial": false,
+  "batches": [
+    {
+      "project_path": "D:\\Audio\\Forest.rpp",
+      "queue": "Main",
+      "output_path": "D:\\Exports\\Forest",
+      "files": ["D:\\Exports\\Forest\\Rain_Loop.wav"]
+    }
+  ]
+}
+```
+
+- **`batches`** lists completed batches in render order. One queue can produce several batches if entries have different overrides. **Render All Project Tabs** combines the outputs from all rendered projects in one list and ignores UI selections.
+- **`project_path`** is the REAPER project file path, or an empty string for an unsaved project. **`queue`** is the queue's display name.
+- **`output_path`** is the queue's Output Path setting, which may be relative. **`files`** contains absolute paths for all rendered formats, including any subfolders created by naming wildcards.
+- **`partial`** is `true` if Render Queue skipped a batch or project before rendering it. If your importer needs a complete set, check this flag before processing any files. If the run is cancelled, output verification fails, or no files are produced, the script does not run.
+
+**If your importer expects WAV paths**, use the preview script to read the JSON first. For a tool that accepts one file at a time, pass `path` to it inside the inner loop. For a tool that accepts a list, pass `wavs` once per batch and skip empty lists. You can use `batch["project_path"]` and `batch["queue"]` to choose the destination.
+
+Render Queue deletes the temporary JSON file when the script exits. If you start another background task, pass it the paths you already read or save a copy of the JSON first.
 
 ---
 
@@ -475,5 +552,7 @@ Format, sample rate, and post-processing are picked per **region**, exactly as i
 | **MP4 (FFmpeg HW)** is missing from the Format list | macOS (Windows only), or an older REAPER | Use REAPER 7.66+ on Windows; on macOS use MP4 (H.264/AAC) |
 | **MP4 (FFmpeg HW)** renders nothing, or is no faster than software | FFmpeg not installed / not on PATH, or an outdated graphics driver | Follow the setup guide behind the `(?)` link, then verify decoding as described there |
 | The GPU choice does not follow the project to another machine | By design — GPU is a per-machine preference, not project data | Pick the GPU once on each machine |
+| `Python was not found` | Automatic detection failed or the selected interpreter moved | Use **Python...** to select the Python executable on this computer |
+| The WAV rendered but the import failed | The script reported an error | Check the exit code and script output in the REAPER console. For missing packages, choose the Python environment your tool uses. |
 
 ---
