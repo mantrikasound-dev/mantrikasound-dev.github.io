@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+import MtkCredits from './MtkCredits.vue'
 
 // 品牌页统一页脚：版权 + 法律页链接（Paddle 审核要求隐私/条款/退款可达）
 const legal = [
@@ -18,7 +19,7 @@ const legal = [
         :href="withBase(l.href)"
       >{{ l.text }}</a>
     </nav>
-    <p class="mtk-footer-copy">© 2026 Mantrika Sound. All rights reserved.</p>
+    <MtkCredits />
   </footer>
 </template>
 
@@ -43,12 +44,6 @@ const legal = [
   transition: color 0.2s;
 }
 .mtk-footer-links a:hover { color: var(--text-primary); }
-
-.mtk-footer-copy {
-  color: #544b3e;
-  font-size: 0.8rem;
-  margin: 0;
-}
 
 @media (max-width: 600px) {
   .mtk-footer-links { gap: 1rem; }

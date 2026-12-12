@@ -2,6 +2,7 @@
 import { withBase } from 'vitepress'
 import MtkBackdrop from './MtkBackdrop.vue'
 import MtkNav from './MtkNav.vue'
+import MtkCredits from './MtkCredits.vue'
 </script>
 
 <template>
@@ -21,7 +22,9 @@ import MtkNav from './MtkNav.vue'
       </div>
     </section>
 
-    <footer>© 2026 Mantrika Sound</footer>
+    <footer>
+      <MtkCredits />
+    </footer>
   </div>
 </template>
 
@@ -113,10 +116,7 @@ import MtkNav from './MtkNav.vue'
 }
 
 footer {
-  padding: 3rem 0;
-  text-align: center;
-  color: #544b3e;
-  font-size: 0.8rem;
+  padding: 3rem 1rem;
 }
 
 @media (max-width: 600px) {
