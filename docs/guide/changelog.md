@@ -4,6 +4,18 @@ All notable changes to **Mantrika Tools**, newest first.
 
 ---
 
+## 1.38 - Feature release
+
+2026-12-13
+
+- **Global**: 
+  - Significantly improved the performance of all underlying DSPs;
+  - Optimized FX-related mechanisms and added a dedicated FX management page;
+- **Render Queuer**: Added support for triggering a Post-Step script after rendering (see the official documentation for details);
+- **FX**:  Added two new CLAP effects: Filter and IR (requires a plugin rescan in REAPER's Preferences after updating).
+
+---
+
 ## 1.37 - Feature release
 
 2026-11-29
