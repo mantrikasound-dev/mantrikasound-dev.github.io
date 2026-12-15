@@ -4,6 +4,15 @@ All notable changes to **Mantrika Tools**, newest first.
 
 ---
 
+## 1.39 - Feature release
+
+2026-12-15
+
+- **Authorization**: Optimize authorization logic and add a bulk authorization solution for enterprises.
+- **DSP**:  Improved DSP compiler optimizations for Windows and Apple Silicon.
+
+---
+
 ## 1.38 - Feature release
 
 2026-12-13
