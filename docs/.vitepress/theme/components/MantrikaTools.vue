@@ -184,6 +184,12 @@ const docLinks = [
           One-time purchase. Secure checkout {{ buyEnabled ? 'powered' : 'will be powered' }} by
           <a href="https://www.paddle.com" target="_blank" rel="noopener">Paddle</a>.
         </p>
+        <p class="business-note">
+          <strong>Business licensing</strong>
+          Need one license for your team? Email
+          <a href="mailto:mantrikasound@gmail.com?subject=Mantrika%20Tools%20Business%20License">mantrikasound@gmail.com</a>
+          with your company name and estimated device count for a custom quote.
+        </p>
         <div class="meta-row">
           <span class="chip chip-platform">Windows x64</span>
           <span class="chip chip-platform">macOS arm64</span>
@@ -459,11 +465,28 @@ const docLinks = [
   font-size: 0.82rem;
   color: var(--text-secondary);
 }
-.price-note a {
+.price-note a,
+.business-note a {
   color: var(--accent-glow);
   text-decoration: none;
 }
-.price-note a:hover { text-decoration: underline; }
+.price-note a:hover,
+.business-note a:hover { text-decoration: underline; }
+
+.business-note {
+  margin: 0 0 2rem;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(var(--mtk-accent-rgb), 0.55);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.business-note strong {
+  display: block;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
 
 .meta-row {
   display: flex;

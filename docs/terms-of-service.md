@@ -14,7 +14,7 @@ head:
 
 # Terms of Service
 
-<p class="legal-updated">Last updated: June 29, 2026</p>
+<p class="legal-updated">Last updated: December 15, 2026</p>
 
 These Terms of Service ("Terms") govern your access to and use of the website **mantrikasound.com** (the "Site") and the software products offered by **Mantrika Sound** ("we", "us", or "our"), including Mantrika Tools and MTK Offline Render (the "Products").
 
@@ -36,11 +36,13 @@ Subject to your payment and compliance with these Terms, we grant you a **non-ex
 
 Unless your order states otherwise, a purchase is a **one-time purchase** that grants a perpetual license to the version you bought, together with updates we choose to make available to existing customers. If a Product is instead offered on a subscription basis, the applicable billing term and renewal conditions will be clearly stated at checkout.
 
+For **Business licenses**, the organization named in the order may share the license email and key with its employees for internal use. The device limit is specified in the order. Unlimited devices are permitted only when the order expressly says so. The license key must stay within the organization.
+
 ### You may
 - Install and use the Product on machines that you own or control for your own work.
 
 ### You may not
-- Resell, sublicense, rent, lease, or redistribute the Product or your license key;
+- Resell, sublicense, rent, lease, or redistribute the Product or your license key, except for the internal sharing permitted above;
 - Decompile, reverse engineer, or attempt to extract the source code, except to the extent permitted by law;
 - Remove or alter any copyright, branding, or license notices; or
 - Use the Product for any unlawful purpose.
