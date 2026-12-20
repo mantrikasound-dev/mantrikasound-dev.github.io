@@ -4,6 +4,18 @@ All notable changes to **Mantrika Tools**, newest first.
 
 ---
 
+## 1.40 - Feature release
+
+2026-12-21
+
+- **Global**:
+  - Fixed Sample Broker bugs across multiple REAPER instances.
+  - Fixed text rendering issues and occasional crashes on macOS.
+- **FX**: Added two new effects: MASS (low-end enhancement) and LAB (creative multi-FX).
+- **Sample Broker**: Quick export now automatically shifts past existing items, with the cursor following to the start of the new item.
+
+---
+
 ## 1.39 - Feature release
 
 2026-12-15
